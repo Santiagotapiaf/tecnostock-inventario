@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <select name="id_categoria" class="form-select" required>
                 <option value="">Selecciona una categoría</option>
                 <?php foreach ($categorias as $cat): ?>
-                    <option value="<?= $cat['id_categoria'] ?>">
+                    <option value="<?= $cat['id_categoria'] ?>" <?= ($_POST['id_categoria'] ?? '') == $cat['id_categoria'] ? 'selected' : '' ?>>
                         <?= htmlspecialchars($cat['nombre']) ?>
                     </option>
                 <?php endforeach; ?>
